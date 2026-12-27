@@ -1,0 +1,66 @@
+from playwright.sync_api import expect
+from pypdf import PdfReader
+import io,csv
+def run(p,narrow,snap,out):
+    el=p.locator
+    def click(q):el(q).click()
+    def download(q):
+        with p.expect_download() as info:click(q)
+        return info.value.path().read_bytes()
+    expect(el('#check')).to_contain_text('No floats over 3')
+    expect(el('#palette span')).to_have_count(3)
+    p.evaluate('document.fonts.ready')
+    initial=el('#source').input_value()
+    snap('draft',{'source':'#source','cloth':'#draw','compile':'#run','lift':'#plan','print':'#print','status':'#check'})
+    el('#draw').scroll_into_view_if_needed()
+    r=el('#draw').bounding_box()
+    el('#draw').click(position={'x':r['width']*(84+13.5*1110/32)/1199,'y':r['height']*(84+9.5*1110/32)/1199})
+    expect(el('#read')).to_contain_text('indigo warp on top · Line 6')
+    snap('cell',{'read':'#read','cell':'#draw'})
+    el('#draw').press('ArrowLeft')
+    expect(el('#read')).to_contain_text('oat weft on top · Line 9')
+    click('#structure')
+    expect(el('#read')).to_contain_text('Dark shows')
+    snap('binary')
+    click('#cloth')
+    el('#source').fill(initial.replace('shift 1','shift 0'))
+    expect(el('#plan')).to_be_disabled()
+    click('#run')
+    expect(el('#check')).to_contain_text('32 long floats')
+    snap('long',{'check':'#check'})
+    el('#source').fill(initial.replace('pick oat 1 2','pick oat 1 5'))
+    el('#source').press('Control+Enter')
+    expect(el('#check')).to_contain_text('Line 9')
+    expect(el('#print')).to_be_disabled()
+    expect(el('#plan')).to_be_disabled()
+    snap('error',{'check':'#check'})
+    el('#source').fill(initial)
+    click('#run')
+    assert download('#save').decode()==initial
+    click('#plan')
+    expect(el('#report tbody tr')).to_have_count(32)
+    snap('lift',{'dialog':'#sheet'})
+    data=download('#csv').decode()
+    rows=list(csv.reader(io.StringIO(data)))
+    assert len(rows)==33 and rows[10]==['10','oat','#f1d59f','2 3','9']
+    assert download('#png').startswith(b'\x89PNG')
+    p.keyboard.press('Escape')
+    if not narrow:
+        pdf=p.pdf(format='A4')
+        pages=PdfReader(io.BytesIO(pdf)).pages
+        full=' '.join(x.extract_text() for x in pages)
+        assert '32 ends' in full and '32 picks' in full and 'Rising shed' in full
+        (out/'plan.pdf').write_bytes(pdf)
+    el('#sample').select_option('gingham')
+    expect(el('#check')).to_contain_text('No floats over 1')
+    snap('gingham')
+    el('#source').fill('loom 4')
+    el('#sample').select_option('point')
+    click('#swap .close')
+    assert el('#source').input_value()=='loom 4'
+    el('#sample').select_option('point')
+    click('#replace')
+    expect(el('#check')).to_contain_text('No floats over 4')
+    click('#help')
+    expect(el('#guide')).to_be_visible()
+    click('#guide .close')

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:06.250
+A weaving mistake can repeat across a whole piece of cloth. What if you could catch it before threading the loom?
+
+00:00:06.660 --> 00:00:12.210
+Twilltype is a small language for handweavers. This program describes a four shaft loom.
+
+00:00:12.590 --> 00:00:18.460
+First, name the yarns. Thread assigns each vertical strand to a shaft. Pick describes a single pass across.
+
+00:00:18.910 --> 00:00:25.050
+Repeat that pick thirty two times, shifting the raised shafts by one each time. A diagonal appears.
+
+00:00:25.570 --> 00:00:30.850
+Choose a crossing. You can see which yarn is on top, and which instruction put it there.
+
+00:00:31.350 --> 00:00:37.250
+Change the shift to zero. Now the same threads stay up for the whole sample. The float check catches that.
+
+00:00:37.670 --> 00:00:43.960
+A fifth shaft on a four shaft loom is a different problem. The compiler marks the line and blocks the export.
+
+00:00:44.390 --> 00:00:49.770
+Fix the line, then take the lift plan to the loom. Each row lists exactly which shafts to raise.
+
+00:00:50.080 --> 00:00:54.480
+Twilltype. Test the repeat before you spend the yarn.

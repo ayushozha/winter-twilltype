@@ -1,0 +1,17 @@
+{
+  "name": "winter-twilltype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny language for handweavers. Write a repeat, inspect the woven pattern, find long floats and export a shaft-by-shaft lift plan.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/twilltype/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/twilltype/compiler.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py twilltype"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

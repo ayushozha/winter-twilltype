@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twilltype · Weaving in code</title>
+<meta name="description" content="A small weaving language and visual compiler. Build a lift plan, inspect the cloth and check float lengths in your browser.">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.mjs"></script>
+</head><body>
+<header>
+ <h1><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M11 2v10m0 5v19m0 6v6M25 2v21m0 6v19M39 2v10m0 5v19m0 6v6M2 14h17m12 0h17M2 26h4m11 0h16m11 0h4M2 39h17m12 0h17" stroke="currentColor" fill="none" stroke-width="5"/></svg>Twilltype</h1>
+ <nav>
+  <button id="help" class="plain"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q18 2 12 6V21"/></svg>Language guide</button>
+  <button id="save"><svg viewBox="0 0 24 24"><path d="M12 2v14M6 10l6 6 6-6M2 15v6h20v-6"/></svg>Save source</button>
+  <button id="print" class="dark"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6zM18 10.5h1"/></svg>Print plan</button>
+ </nav>
+</header>
+<main>
+ <section id="edit">
+  <div class="bar"><h2>Draft</h2><select id="sample" aria-label="Load sample draft"><option value="stripe">Twill stripe</option><option value="point">Point diamond</option><option value="gingham">Gingham</option><option value="reverse">Reverse step</option><option value="own" disabled>Custom draft</option></select></div>
+  <div class="editor">
+    <pre id="numbers" aria-hidden="true"></pre>
+    <div class="stack"><pre id="format" aria-hidden="true"></pre><textarea id="source" wrap="off" autofocus aria-label="Twilltype source" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12000"></textarea></div>
+  </div>
+  <div id="palette" aria-label="Declared yarns"></div>
+  <div class="bottom"><div id="check" role="status"></div><button id="run" title="Control or Command and Enter">Compile <span aria-hidden="true">↵</span></button></div>
+ </section>
+ <section id="preview">
+  <div class="bar">
+   <h2>Cloth preview</h2>
+   <div class="switch"><button id="cloth" aria-pressed="true">Cloth</button><button id="structure" aria-pressed="false">Structure</button></div>
+  </div>
+  <div id="loom"><canvas width="1199" height="1199" id="draw" tabindex="0" role="img" aria-label="Drawdown. Select a crossing or use arrow keys to inspect the pattern." aria-describedby="read"></canvas><p id="message" hidden></p></div>
+  <div class="bottom"><p id="read" aria-live="polite"></p><button id="plan" class="plain">Lift plan</button></div>
+ </section>
+</main>
+<dialog id="guide">
+ <div class="bar"><h2>Language guide</h2><button class="close">Close ×</button></div>
+ <div class="contents">
+ <p>Write one instruction per line. Use <code>//</code> for comments. Compile with <kbd>Ctrl</kbd> or <kbd>⌘</kbd> and <kbd>Enter</kbd>. Paste a saved .twill file into Draft to reopen it.</p>
+ <dl>
+  <dt>loom 4</dt><dd>Declare 2 to 16 shafts once, on the first instruction. A raised shaft brings its vertical warp threads to the front.</dd>
+  <dt>yarn brick #bb4c39</dt><dd>Name a color before using it. Use a lowercase name and six hexadecimal digits. Declare up to 12 colors.</dd>
+  <dt>thread 3 brick 1 2 3 4</dt><dd>Repeat the listed shaft sequence three times. This adds 12 vertical ends, left to right. Complete all threading before you add picks.</dd>
+  <dt>pick oat 1 2</dt><dd>Lay one horizontal weft pass. Raise shafts 1 and 2. The other shafts stay down and their warp threads appear behind the weft.</dd>
+  <dt>repeat 32 shift 1<br>　pick oat 1 2<br>end</dt><dd>Repeat a block 32 times. Each pass rotates every shaft in the block one step further, wrapping after shaft 4. Omit shift to copy a block unchanged. Shifts can run backwards and nested shifts add together. Nest at most four blocks.</dd>
+  <dt>limit 3</dt><dd>Warn about a warp or weft thread passing over more than three crossings on either face. The default is four. Only the visible swatch is checked, so a longer float could cross a repeat boundary.</dd>
+ </dl>
+ <h3>Reading the cloth</h3>
+ <p>Pick a crossing or focus the preview and use the arrow keys. The inspector reports the visible yarn and source line. Structure uses dark cells for raised warp and ivory for weft. Lift plan lists the threading and each row’s raised shafts. Read picks from top to bottom.</p>
+ <p>The compiler accepts up to 96 ends by 96 picks, 256 lines and 12,000 characters. Save before closing the tab. This is a visual planning tool. Check the threading, loom convention and repeat edges before weaving a sample.</p>
+ <p><a href="https://schachtspindle.com/blogs/faqs/what-is-a-weaving-draft-and-how-do-i-use-it">Background on drafts</a> · <a href="watch.html">Watch the walkthrough</a> · <a href="https://github.com/ayushozha/winter-labs-2026/tree/main/projects/twilltype">Source</a></p>
+ </div>
+</dialog>
+<dialog id="sheet">
+ <div class="bar"><h2>Lift plan</h2><button class="close">Close ×</button></div>
+ <div class="contents"><div id="report"></div>
+  <div class="downloads"><button id="csv">Save picks CSV</button><button id="png">Save cloth PNG</button></div>
+  <div id="links"></div>
+ </div>
+</dialog>
+<dialog id="swap">
+ <h2>Replace your draft?</h2>
+ <p>Save your edits before switching examples.</p>
+ <div class="downloads"><button class="close">Keep editing</button><button id="replace" class="dark">Replace draft</button></div>
+</dialog>
+<div id="printout"></div>
+</body></html>
